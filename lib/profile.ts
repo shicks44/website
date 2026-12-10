@@ -17,7 +17,7 @@ export const experience = [
     role: "Mechanical Design Engineer Intern",
     field: "Industrial automation",
     period: "May to August 2025",
-    description: "Led two of five projects, owning SolidWorks design, manufacturing drawings, bills of materials and fabrication coordination. Sized pneumatic components and incorporated feedback from weekly client reviews.",
+    description: "Led two of five projects and handled SolidWorks design, manufacturing drawings, bills of materials and fabrication coordination. Sized pneumatic components and incorporated feedback from weekly client reviews.",
   },
   {
     company: "EllisDon",

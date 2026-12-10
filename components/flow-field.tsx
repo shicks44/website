@@ -31,7 +31,6 @@ export function FlowField() {
     let targetY = y
     let spacing = 15
     let count = 17
-    let palette: CanvasGradient
 
     function resize() {
       const bounds = surface!.getBoundingClientRect()
@@ -40,11 +39,6 @@ export function FlowField() {
       surface!.width = Math.max(1, Math.round(bounds.width * ratio))
       surface!.height = Math.max(1, Math.round(bounds.height * ratio))
       context!.setTransform(surface!.width / fieldWidth, 0, 0, surface!.height / fieldHeight, 0, 0)
-      palette = context!.createLinearGradient(0, 0, fieldWidth, 0)
-      palette.addColorStop(0, "rgba(131, 157, 144, 0)")
-      palette.addColorStop(.22, "rgba(131, 157, 144, .2)")
-      palette.addColorStop(.67, "rgba(200, 176, 131, .46)")
-      palette.addColorStop(1, "rgba(147, 172, 155, .09)")
       spacing = compact ? 24 : 15
       count = compact ? 10 : 17
     }
@@ -69,7 +63,7 @@ export function FlowField() {
       strength += (targetStrength - strength) * damping
       ctx.clearRect(0, 0, fieldWidth, fieldHeight)
       ctx.lineWidth = .9
-      ctx.strokeStyle = palette
+      ctx.strokeStyle = "rgba(133, 55, 33, .34)"
       ctx.beginPath()
       for (let row = -count; row <= count; row++) {
         const seed = (row + .5) * spacing
@@ -81,7 +75,7 @@ export function FlowField() {
       }
       ctx.stroke()
       ctx.beginPath()
-      ctx.strokeStyle = "rgba(236, 191, 126, .62)"
+      ctx.strokeStyle = "rgba(133, 55, 33, .76)"
       ctx.lineWidth = 1.35
       for (let row = -count + 2; row <= count - 2; row += 3) {
         const seed = (row + .5) * spacing

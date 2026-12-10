@@ -10,12 +10,12 @@ export default async function OpenGraphImage() {
   const portrait = await readFile(join(process.cwd(), "public/images/profile.png"))
   return new ImageResponse(
     (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", height: "100%", padding: 72, background: "#20251f", color: "#f1f0e7" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", height: "100%", padding: 72, background: "#f7f3ea", color: "#29241f" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 660, gap: 16 }}>
-          <span style={{ fontSize: 24, color: "#edbb7d" }}>ENGINEERING PORTFOLIO</span>
+          <span style={{ fontSize: 24, color: "#853721" }}>WESTERN UNIVERSITY</span>
           <span style={{ fontSize: 101, letterSpacing: -6, fontWeight: 700 }}>Shawn Hicks</span>
           <span style={{ fontSize: 36 }}>Mechanical Engineering &amp; Artificial Intelligence</span>
-          <span style={{ fontSize: 24, color: "#c0c7bd", marginTop: 8 }}>Western University · Class of 2028</span>
+          <span style={{ fontSize: 24, color: "#62594f", marginTop: 8 }}>Class of 2028 · Mississauga, Ontario</span>
         </div>
         {/* ImageResponse renders its image directly rather than using the browser image optimizer. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

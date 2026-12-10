@@ -47,8 +47,8 @@ export default async function ProjectPage({ params }: Props) {
         <h1>{project.title}</h1>
         <p className="case-summary">{project.summary}</p>
         <div className="case-actions">
-          <a className="text-link" href="#engineering-details">Engineering details <ArrowDown size={16} aria-hidden="true" /></a>
-          {project.github && <a className="text-link" href={project.github}>Project repository <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          <a className="text-link" href="#engineering-details">Jump to design details <ArrowDown size={16} aria-hidden="true" /></a>
+          {project.github && <a className="text-link" href={project.github}>View code on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>}
         </div>
         <dl className="case-facts">
           {([["Context", project.context], ["Status", project.status], ...(project.facts ?? [])]).map(([label, value]) => (

@@ -1,10 +1,9 @@
 ﻿import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
 import { SiteNav } from "@/components/site-nav"
 import { github, linkedIn, siteUrl } from "@/lib/profile"
 import "./globals.css"
 
-const description = "Shawn Hicks studies Mechanical Engineering and Artificial Intelligence at Western University. Explore his work in mechanical design, propulsion testing and embedded systems."
+const description = "Shawn Hicks studies Mechanical Engineering and Artificial Intelligence at Western University. His projects include a ducted-fan test stand, pneumatic tooling and a wearable hockey whistle alert."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,7 +27,7 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA" className={GeistSans.variable}>
+    <html lang="en-CA">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteNav />
