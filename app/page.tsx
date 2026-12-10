@@ -1,271 +1,150 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight } from "lucide-react"
+import { CopyEmail } from "@/components/copy-email"
+import { EdfDiagram } from "@/components/edf-diagram"
+import { FlowField } from "@/components/flow-field"
 import { featuredProject, projects } from "@/lib/projects"
+import { email, experience, github, linkedIn, resume } from "@/lib/profile"
 
-const focusItems = [
-  "Mechanical Design",
-  "CAD",
-  "Instrumentation",
-  "Testing",
-  "Embedded Systems",
-  "Problem Solving",
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+}
+
+const capabilities = [
+  { title: "Mechanical design", description: "SolidWorks, AutoCAD, mechanical drawings, pneumatics and fabrication.", project: "end-effector", link: "Rear Disk End Effector" },
+  { title: "Instrumentation & controls", description: "Arduino, ESP32, sensor integration, data acquisition and experimental testing.", project: "edf-thrust-stand", link: "EDF Thrust Test Stand" },
+  { title: "Programming & AI", description: "MATLAB data analysis, Python, PyTorch and model evaluation against a baseline.", project: "electricity-demand-forecasting", link: "Electricity Demand Forecasting" },
 ]
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-black text-zinc-100">
-      <div className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12 lg:px-12">
-        <section className="mb-24 pt-4 md:mb-28">
-          <p className="mb-8 inline-flex items-center rounded-md border border-blue-900/70 bg-blue-950/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-blue-100">
-            Portfolio / 2026
-          </p>
-
-          <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
-            <div className="max-w-4xl">
-              <h1 className="text-6xl font-light leading-[0.9] tracking-[-0.05em] text-white sm:text-7xl md:text-8xl lg:text-[7.4rem]">
-                Shawn
-                <br />
-                Hicks
-              </h1>
-
-              <div className="mt-8 space-y-3">
-                <p className="text-xl font-medium leading-tight text-zinc-400 md:text-3xl">
-                  Mechanical Engineering and Artificial Intelligence Student
-                </p>
-                <p className="text-xl font-semibold leading-tight text-white md:text-3xl">
-                  Design, testing, CAD, and hands-on engineering projects
-                </p>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-400 md:text-base">
-                <span className="inline-flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  Available for internships
-                </span>
-                <span>London ON / Toronto ON / Mississauga ON</span>
-                <span>Western University</span>
-              </div>
-            </div>
-
-            <div className="justify-self-start md:justify-self-end">
-              <div className="relative h-44 w-44 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] md:h-56 md:w-56 lg:h-64 lg:w-64">
-                <Image
-                  src="/images/profile.png"
-                  alt="Shawn Hicks headshot"
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
+    <main id="main" className="home-flow">
+      <div className="ambient-flow" aria-hidden="true" />
+      <section className="hero" aria-labelledby="hero-title">
+        <FlowField />
+        <div className="shell hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow hero-kicker"><span aria-hidden="true" />Engineering portfolio</p>
+            <h1 id="hero-title">Shawn Hicks<span aria-hidden="true">.</span></h1>
+            <p className="hero-role">Mechanical Engineering<br className="hero-break" /> &amp; Artificial Intelligence</p>
+            <p className="hero-intro">I design mechanical systems, build experimental hardware, and use data to understand how physical systems perform.</p>
+            <div className="hero-actions">
+              <a className="button primary" href="#work">Explore projects <ArrowDown size={16} aria-hidden="true" /></a>
+              <a className="button secondary" href={resume} download>Resume <ArrowDownToLine size={16} aria-hidden="true" /></a>
+              <a className="text-link hero-contact" href="#connect">Contact <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
-        </section>
-
-        <section className="mb-20 md:mb-24">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <p className="mb-5 text-sm font-medium uppercase tracking-[0.24em] text-zinc-500">
-                About
-              </p>
-              <h2 className="max-w-4xl text-3xl font-semibold leading-tight text-white md:text-5xl">
-                I build practical engineering projects that combine design,
-                testing, and real-world problem solving.
-              </h2>
+          <figure className="portrait">
+            <div className="portrait-image">
+              <Image src="/images/profile.png" alt="Shawn Hicks" fill loading="eager" fetchPriority="high" sizes="(max-width: 640px) 62vw, (max-width: 1050px) 30vw, 352px" />
             </div>
+          </figure>
+          <div className="hero-meta"><span>Western University · Class of 2028</span><span>Mississauga, Ontario</span></div>
+        </div>
+      </section>
 
-            <div className="max-w-2xl space-y-5 text-base leading-8 text-zinc-400 md:text-lg">
-              <p>
-                I am a Mechanical Engineering and Artificial Intelligence student
-                at Western University with interests in aerospace, automotive,
-                mechanical design, and instrumentation.
-              </p>
-              <p>
-                My experience spans CAD, embedded systems, hands-on fabrication,
-                and engineering problem solving through both academic and
-                industry-related work.
-              </p>
-            </div>
+      <section className="shell section work" id="work" aria-labelledby="work-title">
+        <div className="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <p>Propulsion instrumentation, industrial tooling, hands-on fabrication and applied machine learning.</p>
+        </div>
+        <article className="feature">
+          <Link className="feature-figure" tabIndex={-1} aria-hidden="true" href={"/projects/" + featuredProject.id}><EdfDiagram /></Link>
+          <div className="feature-copy">
+            <p className="eyebrow accent">Featured · Propulsion testing</p>
+            <h3><Link href={"/projects/" + featuredProject.id}>{featuredProject.title} <ArrowUpRight aria-hidden="true" /></Link></h3>
+            <p>{featuredProject.summary}</p>
+            <dl className="feature-facts">
+              <div><dt>Fan diameter</dt><dd>90 mm</dd></div>
+              <div><dt>Development status</dt><dd>In progress</dd></div>
+            </dl>
+            <Link href={"/projects/" + featuredProject.id} className="text-link">Read case study <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-        </section>
+        </article>
 
-        <section className="mb-20 md:mb-24">
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.24em] text-zinc-500">
-            Technical Focus
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {focusItems.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-zinc-800 bg-zinc-950 px-4 py-2 text-sm font-medium text-zinc-200"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-24">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="text-4xl font-light tracking-[-0.03em] text-white md:text-6xl">
-              Featured Project
-            </h2>
-            <span className="hidden text-sm uppercase tracking-[0.24em] text-zinc-500 md:block">
-              Standout Work
-            </span>
-          </div>
-
-          <article className="overflow-hidden rounded-[2rem] border border-zinc-800 bg-zinc-950">
-            <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="relative min-h-[280px] lg:min-h-[100%]">
-                <Image
-                  src={featuredProject.images[0]?.src ?? "/placeholder.jpg"}
-                  alt={featuredProject.images[0]?.alt ?? featuredProject.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="p-8 md:p-10">
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {featuredProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-zinc-700 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+        <div className="project-index">
+          {projects.filter(project => project.id !== featuredProject.id).map(project => (
+            <article key={project.id}>
+              <Link className="project-row" href={"/projects/" + project.id}>
+                <div className={`project-thumb ${project.id}`}>
+                  {project.images[0] ? (
+                    <Image src={project.images[0].src} alt="" fill sizes="(max-width: 640px) 30vw, 260px" />
+                  ) : (
+                    <span className="project-result" aria-hidden="true"><strong>{project.facts?.[0]?.[1]}</strong><span>{project.facts?.[0]?.[0]}</span></span>
+                  )}
                 </div>
-
-                <h3 className="text-3xl font-semibold leading-tight text-white md:text-4xl">
-                  {featuredProject.title}
-                </h3>
-
-                <p className="mt-4 max-w-2xl text-base leading-8 text-zinc-400 md:text-lg">
-                  {featuredProject.description}
-                </p>
-
-                <ul className="mt-6 grid gap-3">
-                  {featuredProject.highlights.slice(0, 3).map((highlight) => (
-                    <li key={highlight} className="flex items-start gap-3 text-zinc-300">
-                      <span className="mt-1.5 h-2 w-2 rounded-full bg-emerald-400" />
-                      <span className="text-sm leading-7 md:text-base">{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8">
-                  <Link
-                    href={`/projects/${featuredProject.id}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-blue-900/70 bg-blue-950/40 px-5 py-3 text-sm font-semibold text-blue-300 transition hover:border-blue-500 hover:text-blue-200"
-                  >
-                    View case study
-                    <span aria-hidden>→</span>
-                  </Link>
+                <div className="project-row-copy">
+                  <p className="eyebrow">{project.tags.slice(0, 2).join(" / ")}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
                 </div>
-              </div>
-            </div>
-          </article>
-        </section>
+                <ArrowUpRight className="project-arrow" size={22} aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <section className="mb-20 md:mb-24">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="text-4xl font-light tracking-[-0.03em] text-white md:text-6xl">
-              Projects
-            </h2>
-            <span className="hidden text-sm uppercase tracking-[0.24em] text-zinc-500 md:block">
-              Selected Work
-            </span>
+      <section className="experience-band" id="experience" aria-labelledby="experience-title">
+        <div className="shell section experience-layout">
+          <div>
+            <h2 id="experience-title">Experience</h2>
+            <a className="text-link" href={resume} download>Download resume <ArrowDownToLine size={16} aria-hidden="true" /></a>
           </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.id}
-                className="group rounded-3xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-zinc-700 hover:bg-zinc-900"
-              >
-                <div className="mb-3 flex flex-wrap gap-2">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-zinc-700 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <h3 className="mb-3 text-2xl font-semibold leading-tight text-white md:text-3xl">
-                  {project.title}
-                </h3>
-
-                <p className="mb-6 max-w-xl text-base leading-8 text-zinc-400 md:text-lg">
-                  {project.summary}
-                </p>
-
-                <Link
-                  href={`/projects/${project.id}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-blue-400 transition group-hover:text-blue-300"
-                >
-                  View project
-                  <span aria-hidden>→</span>
-                </Link>
+          <div className="experience-entries">
+            {experience.map(job => (
+              <article key={job.company} className="job">
+                <p className="eyebrow accent">{job.field}</p>
+                <h3>{job.company}</h3>
+                <p className="job-role">{job.role} <span className="job-period">· {job.period}</span></p>
+                <p>{job.description}</p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="border-t border-zinc-900 pt-16 pb-10" id="connect">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="text-4xl font-light tracking-[-0.03em] text-white md:text-6xl">
-              Let&apos;s Connect
-            </h2>
-            <span className="hidden text-sm uppercase tracking-[0.24em] text-zinc-500 md:block">
-              Contact
-            </span>
+      <section className="shell section about" id="about" aria-labelledby="about-title">
+        <div className="about-intro">
+          <h2 id="about-title">About me</h2>
+          <div>
+            <p>I study Mechanical Engineering and Artificial Intelligence at Western University and expect to graduate in April 2028. I’m interested in propulsion, automotive systems, robotics and what we can learn by instrumenting the hardware we build.</p>
+            <p>Outside class and work, I play goalie in hockey, golf and play volleyball. In the shop, I like welding, 3D printing and experimenting with mechanical and electronic systems.</p>
           </div>
-
-          <div className="max-w-4xl">
-            <p className="mb-8 text-lg leading-8 text-zinc-400 md:text-2xl md:leading-[1.7]">
-              I am interested in internships, engineering opportunities, and
-              conversations related to mechanical design, testing, and technical
-              development.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://github.com/shicks44"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-zinc-700 px-6 py-3 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-300"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shawn-hicks-45a364224/"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-zinc-700 px-6 py-3 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-300"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="mailto:shawnhicks902@gmail.com"
-                className="rounded-full border border-zinc-700 px-6 py-3 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-300"
-              >
-                Email
-              </a>
-              <a
-              href="tel:+16479140329"
-              className="rounded-full border border-zinc-700 px-6 py-3 text-sm text-white hover:border-blue-400 hover:text-blue-300"
-               >
-                Phone
-              
-              </a>
+        </div>
+        <h3 className="capabilities-heading">Technical capabilities</h3>
+        <div className="capabilities">
+          {capabilities.map(item => (
+            <div key={item.title}>
+              <h4>{item.title}</h4><p>{item.description}</p>
+              <Link className="text-link" href={"/projects/" + item.project}>{item.link} <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <footer id="connect" className="contact" aria-labelledby="contact-title">
+        <div className="shell section">
+          <div className="contact-layout">
+            <div>
+              <h2 id="contact-title">Let’s connect.</h2>
+              <p>I’m interested in internships in mechanical design, experimental testing and automation.</p>
+              <a className="contact-email" href={"mailto:" + email}>{email} <ArrowUpRight size={20} aria-hidden="true" /></a>
+              <CopyEmail />
+            </div>
+            <ul className="contact-links">
+              <li><a href={linkedIn}>LinkedIn <ArrowUpRight size={17} aria-hidden="true" /></a></li>
+              <li><a href={github}>GitHub <ArrowUpRight size={17} aria-hidden="true" /></a></li>
+              <li><a href="tel:+16479140329">647-914-0329 <ArrowUpRight size={17} aria-hidden="true" /></a></li>
+              <li><a href={resume} download>Resume PDF <ArrowDownToLine size={17} aria-hidden="true" /></a></li>
+            </ul>
           </div>
-        </section>
-      </div>
+          <p className="footer-note">Shawn Hicks · Mississauga, Ontario, Canada</p>
+        </div>
+      </footer>
     </main>
   )
 }

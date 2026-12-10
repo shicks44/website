@@ -1,10 +1,9 @@
-//** @type {import('next').NextConfig} */
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  devIndicators: false,
   images: {
-    unoptimized: true,
+    deviceSizes: [384, 480, 640, 750, 828, 1080, 1280, 1536, 1920, 2560],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 320],
   },
 }
 
