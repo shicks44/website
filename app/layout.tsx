@@ -3,7 +3,7 @@ import { SiteNav } from "@/components/site-nav"
 import { github, linkedIn, siteUrl } from "@/lib/profile"
 import "./globals.css"
 
-const description = "Shawn Hicks studies Mechanical Engineering and Artificial Intelligence at Western University. His projects include a ducted-fan test stand, pneumatic tooling and a wearable hockey whistle alert."
+const description = "Shawn Hicks studies Mechanical Engineering and Artificial Intelligence at Western University. Explore his work in mechanical design, propulsion testing and embedded systems."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

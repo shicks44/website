@@ -22,15 +22,18 @@ const capabilities = [
 export default function HomePage() {
   return (
     <main id="main" className="home-flow">
+      <div className="ambient-flow" aria-hidden="true" />
       <section className="hero" aria-labelledby="hero-title">
+        <FlowField />
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <h1 id="hero-title">Shawn Hicks</h1>
+            <p className="eyebrow hero-kicker"><span aria-hidden="true" />Engineering portfolio</p>
+            <h1 id="hero-title">Shawn Hicks<span aria-hidden="true">.</span></h1>
             <p className="hero-role">Mechanical Engineering<br className="hero-break" /> &amp; Artificial Intelligence</p>
-            <p className="hero-intro">I study at Western University. My projects range from a rig that measures ducted-fan thrust to a wearable that turns a hockey whistle into a vibration alert.</p>
+            <p className="hero-intro">I design mechanical systems, build experimental hardware, and use data to understand how physical systems perform.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#work">View projects <ArrowDown size={16} aria-hidden="true" /></a>
-              <a className="button secondary" href={resume} download>Download resume <ArrowDownToLine size={16} aria-hidden="true" /></a>
+              <a className="button primary" href="#work">Explore projects <ArrowDown size={16} aria-hidden="true" /></a>
+              <a className="button secondary" href={resume} download>Resume <ArrowDownToLine size={16} aria-hidden="true" /></a>
               <a className="text-link hero-contact" href="#connect">Contact <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -41,27 +44,24 @@ export default function HomePage() {
           </figure>
           <div className="hero-meta"><span>Western University · Class of 2028</span><span>Mississauga, Ontario</span></div>
         </div>
-        <div className="shell airflow-study">
-          <div className="ambient-flow" aria-hidden="true" />
-          <FlowField />
-        </div>
       </section>
 
       <section className="shell section work" id="work" aria-labelledby="work-title">
         <div className="section-heading">
           <h2 id="work-title">Selected work</h2>
+          <p>Propulsion instrumentation, industrial tooling, hands-on fabrication and applied machine learning.</p>
         </div>
         <article className="feature">
           <Link className="feature-figure" tabIndex={-1} aria-hidden="true" href={"/projects/" + featuredProject.id}><EdfDiagram /></Link>
           <div className="feature-copy">
-            <p className="eyebrow accent">Propulsion testing</p>
+            <p className="eyebrow accent">Featured · Propulsion testing</p>
             <h3><Link href={"/projects/" + featuredProject.id}>{featuredProject.title} <ArrowUpRight aria-hidden="true" /></Link></h3>
             <p>{featuredProject.summary}</p>
             <dl className="feature-facts">
               <div><dt>Fan diameter</dt><dd>90 mm</dd></div>
               <div><dt>Development status</dt><dd>In progress</dd></div>
             </dl>
-            <Link href={"/projects/" + featuredProject.id} className="text-link">View test stand <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href={"/projects/" + featuredProject.id} className="text-link">Read case study <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </article>
 
@@ -111,11 +111,11 @@ export default function HomePage() {
         <div className="about-intro">
           <h2 id="about-title">About me</h2>
           <div>
-            <p>I expect to graduate in April 2028. I’m interested in propulsion, automotive systems and robotics, especially the sensors and test fixtures that let me measure how a design performs.</p>
-            <p>I play goalie in hockey and also play golf and volleyball. In the shop, I weld, 3D-print parts and experiment with electronics.</p>
+            <p>I study Mechanical Engineering and Artificial Intelligence at Western University and expect to graduate in April 2028. I’m interested in propulsion, automotive systems, robotics and what we can learn by instrumenting the hardware we build.</p>
+            <p>Outside class and work, I play goalie in hockey, golf and play volleyball. In the shop, I like welding, 3D printing and experimenting with mechanical and electronic systems.</p>
           </div>
         </div>
-        <h3 className="capabilities-heading">Tools and projects</h3>
+        <h3 className="capabilities-heading">Technical capabilities</h3>
         <div className="capabilities">
           {capabilities.map(item => (
             <div key={item.title}>
@@ -130,8 +130,8 @@ export default function HomePage() {
         <div className="shell section">
           <div className="contact-layout">
             <div>
-              <h2 id="contact-title">Contact</h2>
-              <p>Email me about internships in mechanical design, experimental testing or automation.</p>
+              <h2 id="contact-title">Let’s connect.</h2>
+              <p>I’m interested in internships in mechanical design, experimental testing and automation.</p>
               <a className="contact-email" href={"mailto:" + email}>{email} <ArrowUpRight size={20} aria-hidden="true" /></a>
               <CopyEmail />
             </div>
